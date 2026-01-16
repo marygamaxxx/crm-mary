@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --background: #ffffff;
+  --background-secondary: #f7f6f3;
+  --foreground: #37352f;
+  --foreground-secondary: #787774;
+  --card-bg: #ffffff;
+  --border-color: rgba(55, 53, 47, 0.09);
+  --hover-bg: rgba(55, 53, 47, 0.04);
+  --accent: #2eaadc;
+  --check-color: #2eaadc;
+  --divider: rgba(55, 53, 47, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background-secondary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main Container */
+.main-container {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Page Header */
+.page-header {
+  text-align: left;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.page-header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.page-header p {
+  font-size: 0.875rem;
+  color: var(--foreground-secondary);
+  margin-top: 0.25rem;
+}
+
+/* Kanban Board */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Project Card */
+.card {
+  background: var(--card-bg);
+  border-radius: 3px;
+  box-shadow: 
+    rgba(15, 15, 15, 0.1) 0px 0px 0px 1px,
+    rgba(15, 15, 15, 0.1) 0px 2px 4px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 
+    rgba(15, 15, 15, 0.1) 0px 0px 0px 1px,
+    rgba(15, 15, 15, 0.1) 0px 3px 6px,
+    rgba(15, 15, 15, 0.05) 0px 9px 24px;
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.card-arrow {
+  font-size: 0.75rem;
+  color: var(--foreground-secondary);
+}
+
+.card-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+/* Status Section */
+.status-section {
+  border-bottom: 1px solid var(--divider);
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  transition: background 0.1s ease;
+}
+
+.status-row:hover {
+  background: var(--hover-bg);
+}
+
+.status-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.status-check {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: transparent;
+}
+
+.status-check.completed {
+  color: var(--check-color);
+}
+
+/* Tasks Section */
+.tasks-section {
+  padding: 10px 14px;
+  min-height: 160px;
+}
+
+.tasks-header {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  color: var(--foreground-secondary);
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.1s ease;
+}
+
+.task-item:hover {
+  background: var(--hover-bg);
+  margin: 0 -6px;
+  padding: 4px 6px;
+}
+
+.task-item.empty {
+  cursor: default;
+}
+
+.task-item.empty:hover {
+  background: transparent;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.task-checkbox {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(55, 53, 47, 0.4);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.1s ease;
+}
+
+.task-checkbox:hover {
+  background: var(--hover-bg);
+}
+
+.task-checkbox:checked {
+  background: var(--check-color);
+  border-color: var(--check-color);
+}
+
+.task-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.task-checkbox-placeholder {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(55, 53, 47, 0.16);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.task-label {
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+.task-label.completed {
+  text-decoration: line-through;
+  color: var(--foreground-secondary);
+}
+
+/* Timeline Footer */
+.timeline-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--divider);
+  cursor: pointer;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground-secondary);
+  transition: all 0.1s ease;
+}
+
+.timeline-footer:hover {
+  background: var(--hover-bg);
+  color: var(--foreground);
+}
+
+.timeline-arrow {
+  font-size: 0.75rem;
+  transition: transform 0.15s ease;
+}
+
+.timeline-footer:hover .timeline-arrow {
+  transform: translateX(2px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .main-container {
+    padding: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .kanban-board {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
